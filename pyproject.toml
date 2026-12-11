@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cockroach-range-lease-failover-validator"
+version = "1.0.0"
+description = "Deterministic validator for fenced range leases, closed timestamps, split routing and exactly-once transaction recovery."
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = []
+
+[project.scripts]
+range-lease-failover-validator = "range_lease_failover.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["range_lease_failover*"]
+
+[tool.unittest]
+start-dir = "tests"
+pattern = "test_*.py"
